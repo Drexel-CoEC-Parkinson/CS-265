@@ -1,0 +1,191 @@
+CS-265 Lab 8 — Build It, Debug It, Speed It Up
+Answer Template
+
+Name:
+Drexel username:
+Section:
+
+Instructions: Rename this file to lab8.txt before you start:
+
+    mv lab8_template.txt lab8.txt
+
+lab8.txt is the file you submit to Canvas, along with your Makefile and
+your final board.c (the qsort version).
+
+Replace each ANSWER: line with your response. Paste commands
+exactly as you ran them and output exactly as it printed. Do not delete the
+question headings. Where a question says PREDICT, write the prediction
+BEFORE you run anything.
+
+================================================================
+PART 1 — make
+================================================================
+
+Q1.
+1. Output of ./ladder players.txt:
+ANSWER:
+
+2. Output of grep and gcc -MM:
+ANSWER:
+
+3. Why board.o depends on player.h:
+ANSWER:
+
+4. Commands to rerun after editing player.c, and after editing player.h:
+ANSWER:
+
+
+Q2.
+1. Output of make:
+ANSWER:
+
+2. Your rule for board.o:
+ANSWER:
+
+
+Q3.
+1. Output of the second make, and why nothing was compiled:
+ANSWER:
+
+2. PREDICT the commands for each make:
+   after touch player.c:
+   after touch board.h:
+   after touch player.h:
+ANSWER:
+
+   Actual output:
+ANSWER:
+
+3. Why touching player.h rebuilt more than touching board.h:
+ANSWER:
+
+4. Output of make -n and make, and how you can tell make -n compiled nothing:
+ANSWER:
+
+5. The missing separator error, and what the number means:
+ANSWER:
+
+
+Q4.
+1. Your new board.o: line in Makefile.bad:
+ANSWER:
+
+2. PREDICT the commands make -f Makefile.bad will run:
+ANSWER:
+
+   Actual output of make -f Makefile.bad and ./ladder:
+ANSWER:
+
+3. The AWK count; whether it matches; how 60.0 and 70.0 both appear; which .o is out of date and why:
+ANSWER:
+
+4. Output of make and ./ladder with the real Makefile, and the command Makefile.bad didn't run:
+ANSWER:
+
+5. Done? (QUALIFY back to 70.0, make run, Makefile.bad removed):
+ANSWER:
+
+
+Q5.
+1. Output of make clean, make, make, ./gendata 3 (and what the second make printed):
+ANSWER:
+
+2. Output of touch clean / make clean / ls, and why nothing was removed:
+ANSWER:
+
+3. Output of make clean after adding .PHONY:
+ANSWER:
+
+
+================================================================
+PART 2 — gdb
+================================================================
+
+Q6.
+1. Output of bt; the caller of player_average; the line of main.c:
+ANSWER:
+
+2. Output of print *p, and why avg isn't set yet:
+ANSWER:
+
+3. The two Value returned lines, whose they are, and what limits the printing to two decimals:
+ANSWER:
+
+4. Output of print b->players[1]; the player and the rank ladder prints:
+ANSWER:
+
+5. Output of print *b; what players is; count vs. cap:
+ANSWER:
+
+
+Q7.
+1. gdb output from run through the last print:
+ANSWER:
+
+2. Where line 36 will store key instead:
+ANSWER:
+
+3. Why the loop stopped without comparing key with players[0]:
+ANSWER:
+
+4. Your fixed line 32:
+ANSWER:
+
+5. PREDICT the commands make will run:
+ANSWER:
+
+   Actual output of make and ./ladder:
+ANSWER:
+
+6. The value of j after the fix, and where key lands:
+ANSWER:
+
+
+================================================================
+PART 3 — How fast is it?
+================================================================
+
+Q8.
+1. All of the output:
+ANSWER:
+
+2. -O0 user time / -O2 user time =
+ANSWER:
+
+3. Why the first make CFLAGS=-O2 compiled nothing; what make looks at and doesn't:
+ANSWER:
+
+4. What the empty diff tells you:
+ANSWER:
+
+
+Q9.
+1. The four missing options, and why they're missing:
+ANSWER:
+
+2. The (No debugging symbols ...) line, the line after break board.c:36, and the option that causes it:
+ANSWER:
+
+3. Output; is user time close to Q8's -O2 time; does -g slow a program down:
+ANSWER:
+
+4. The gcc command make ran for board.c:
+ANSWER:
+
+
+Q10.
+1. (Edit board.c; nothing to paste here.)
+
+2. PREDICT the commands make will run:
+ANSWER (all output of make, ./ladder, time, diff):
+ANSWER:
+
+3. Times faster than the -O0 insertion sort, and than the -O2 insertion sort:
+ANSWER:
+
+4. Why the algorithm helped more than -O2:
+ANSWER:
+
+5. valgrind summary lines:
+ANSWER:
+
